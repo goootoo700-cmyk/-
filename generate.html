@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>مولّد files.json</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  body{font-family:Cairo,sans-serif;background:#f4f7fb;padding:30px;max-width:900px;margin:0 auto;color:#0f1e2e}
+  h1{color:#0b6e4f;margin-bottom:10px}
+  p{color:#5a6b82;margin-bottom:20px}
+  textarea{width:100%;min-height:200px;padding:14px;border-radius:12px;border:2px solid #e2e8f0;font-family:monospace;font-size:13px;direction:ltr}
+  button{background:#0b6e4f;color:#fff;padding:12px 24px;border-radius:10px;font-weight:800;border:none;cursor:pointer;margin:10px 6px 10px 0;font-family:Cairo}
+  button:hover{background:#0a8f66}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  input,select{padding:10px;border-radius:10px;border:2px solid #e2e8f0;font-family:Cairo;width:100%}
+  pre{background:#0f1e2e;color:#2dd4a0;padding:16px;border-radius:12px;overflow:auto;max-height:400px;font-size:12px;direction:ltr}
+  .row{background:#fff;padding:12px;border-radius:12px;margin-bottom:10px;display:grid;grid-template-columns:2fr 1fr 1fr 60px;gap:10px;align-items:center}
+  .row button{background:#dc2626;padding:8px;margin:0}
+</style>
+</head>
+<body>
+
+<h1>🛠️ مولّد files.json من روابط Google Drive</h1>
+<p>الصق روابط Drive (سطر لكل رابط) — الأداة تستخرج الـ ID تلقائيًا وتبني الملف كامل.</p>
+
+<textarea id="linksInput" placeholder="https://drive.google.com/file/d/1AbCd.../view&#10;https://drive.google.com/file/d/2EfGh.../view"></textarea>
+
+<button onclick="parseLinks()">1️⃣ استخراج الملفات</button>
+<button onclick="generateJSON()">2️⃣ توليد files.json</button>
+<button onclick="copyJSON()">3️⃣ نسخ الناتج</button>
+
+<div id="filesList"></div>
+<pre id="output"></pre>
+
+<script>
+const SUBJECTS = [
+  "sarf","nahw","mutalaa","nusus","insha","adab",
+  "fiqh","tafsir","hadith","tawhid",
+  "falsafa","mantiq","ulum","tarikh"
+];
+
+let parsedFiles = [];
+
+function extractFileId(url){
+  const patterns = [
+    /\/file\/d\/([a-zA-Z0-9_-]{20,})/,
+    /[?&]id=([a-zA-Z0-9_-]{20,})/,
+    /\/d\/([a-zA-Z0-9_-]{20,})/
+  ];
+  for (const p of patterns){
+    const m = url.match(p);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+function parseLinks(){
+  const input = document.getElementById("linksInput").value;
+  const lines = input.split("\n").map(l=>l.trim()).filter(Boolean);
+  parsedFiles = [];
+
+  lines.forEach((line, i) => {
+    const id = extractFileId(line);
+    if (!id) return;
+    parsedFiles.push({
+      id: "f" + (i+1),
+      fileId: id,
+      subjectId: "sarf",
+      title: "ملف " + (i+1),
+      description: "",
+      type: "ملخص",
+      date: new Date().toISOString().split("T")[0],
+      featured: false
+    });
+  });
+
+  renderRows();
+}
+
+function renderRows(){
+  const list = document.getElementById("filesList");
+  list.innerHTML = parsedFiles.map((f, idx) => `
+    <div class="row">
+      <input value="${f.title}" onchange="updateField(${idx},'title',this.value)" placeholder="اسم الملف">
+      <select onchange="updateField(${idx},'subjectId',this.value)">
+        ${SUBJECTS.map(s => `<option value="${s}" ${f.subjectId===s?'selected':''}>${s}</option>`).join("")}
+      </select>
+      <select onchange="updateField(${idx},'type',this.value)">
+        ${["ملخص","مذكرة","مراجعة","كتاب","امتحان"].map(t => `<option value="${t}" ${f.type===t?'selected':''}>${t}</option>`).join("")}
+      </select>
+      <button onclick="removeRow(${idx})">✕</button>
+    </div>
+  `).join("");
+
+  if (parsedFiles.length === 0){
+    list.innerHTML = "<p>لم يتم استخراج أي روابط. تأكد من صيغة الروابط.</p>";
+  }
+}
+
+function updateField(idx, key, val){
+  parsedFiles[idx][key] = val;
+}
+
+function removeRow(idx){
+  parsedFiles.splice(idx, 1);
+  renderRows();
+}
+
+function generateJSON(){
+  if (parsedFiles.length === 0){
+    alert("لا توجد ملفات! اضغط أولاً على 'استخراج الملفات'");
+    return;
+  }
+
+  const files = parsedFiles.map(f => ({
+    id: f.id,
+    subjectId: f.subjectId,
+    title: f.title,
+    description: f.description,
+    type: f.type,
+    date: f.date,
+    featured: f.featured,
+    file: "https://drive.google.com/uc?export=download&id=" + f.fileId
+  }));
+
+  const json = JSON.stringify({ files }, null, 2);
+  document.getElementById("output").textContent = json;
+}
+
+function copyJSON(){
+  const out = document.getElementById("output").textContent;
+  if (!out){ alert("اضغط 'توليد files.json' أولاً"); return; }
+  navigator.clipboard.writeText(out).then(()=> alert("✅ تم نسخ JSON! احفظه في ملف files.json"));
+}
+</script>
+</body>
+</html>

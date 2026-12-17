@@ -1,0 +1,621 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>تلخيصات أولى بكالوريا أزهر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg:#f4f7fb; --bg-alt:#fff; --text:#0f1e2e; --text-soft:#5a6b82;
+  --primary:#0b6e4f; --primary-2:#0a8f66; --primary-soft:#e6f4ee;
+  --accent:#c9a227; --border:#e2e8f0; --card:#fff;
+  --shadow-sm:0 2px 8px rgba(15,30,46,.06);
+  --shadow:0 8px 30px rgba(15,30,46,.08);
+  --shadow-lg:0 20px 50px rgba(15,30,46,.12);
+  --radius:18px; --transition:.3s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"] {
+  --bg:#0b1220; --bg-alt:#111b2b; --text:#e8eef5; --text-soft:#9fb0c4;
+  --primary:#2dd4a0; --primary-2:#34e0ab; --primary-soft:#123a2e;
+  --accent:#e3c05a; --border:#1f2c3f; --card:#16212e;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.3);
+  --shadow:0 8px 30px rgba(0,0,0,.45);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.6);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Cairo",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background var(--transition),color var(--transition);overflow-x:hidden}
+.container{max-width:1240px;margin:0 auto;padding:0 22px}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{max-width:100%;display:block}
+
+/* Header */
+.header{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:background var(--transition)}
+[data-theme="dark"] .header{background:rgba(17,27,43,.85)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-badge{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 6px 18px rgba(11,110,79,.35)}
+.logo-text h1{font-size:1.15rem;font-weight:900;color:var(--text);line-height:1.2}
+.logo-text p{font-size:.72rem;color:var(--text-soft);font-weight:600}
+.nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nav a{font-weight:700;font-size:.88rem;color:var(--text-soft);padding:8px 14px;border-radius:10px;transition:all var(--transition)}
+.nav a:hover{color:var(--primary);background:var(--primary-soft)}
+.theme-toggle{width:42px;height:42px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all var(--transition)}
+.theme-toggle:hover{transform:rotate(20deg)}
+.theme-toggle .icon-moon{display:none}
+[data-theme="dark"] .theme-toggle .icon-sun{display:none}
+[data-theme="dark"] .theme-toggle .icon-moon{display:inline}
+
+/* Hero */
+.hero{padding:70px 0 50px;background:radial-gradient(ellipse at top,var(--primary-soft) 0%,transparent 60%),var(--bg);text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(11,110,79,.08) 1px,transparent 1px);background-size:32px 32px;opacity:.5;pointer-events:none}
+.hero-content{position:relative;z-index:2}
+.hero h2{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;color:var(--text);margin-bottom:14px;line-height:1.3}
+.hero h2 span{background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-subtitle{max-width:660px;margin:0 auto 30px;color:var(--text-soft);font-size:1.05rem;font-weight:500}
+.hero-search{position:relative;max-width:560px;margin:0 auto}
+.hero-search input{width:100%;padding:18px 56px 18px 22px;border-radius:60px;border:2px solid var(--border);background:var(--card);color:var(--text);font-size:1rem;font-family:inherit;font-weight:600;transition:all var(--transition);direction:rtl;box-shadow:var(--shadow)}
+.hero-search input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 5px rgba(11,110,79,.12),var(--shadow)}
+.search-icon{position:absolute;left:20px;top:50%;transform:translateY(-50%);font-size:1.2rem;opacity:.6}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:44px;position:relative;z-index:2}
+.stat-card{background:var(--card);border-radius:var(--radius);padding:24px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--border);transition:transform var(--transition),box-shadow var(--transition)}
+.stat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.stat-icon{font-size:1.6rem;margin-bottom:4px}
+.stat-number{font-size:2.2rem;font-weight:900;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-label{font-size:.85rem;color:var(--text-soft);font-weight:700}
+
+/* Sections */
+.section{padding:70px 0}
+.section-alt{background:var(--bg-alt)}
+.section-head{text-align:center;margin-bottom:40px}
+.section-title{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:900;color:var(--text);margin-bottom:8px;display:inline-flex;align-items:center;gap:10px}
+.section-title::before,.section-title::after{content:"";width:36px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.section-subtitle{color:var(--text-soft);font-size:.95rem;font-weight:600}
+
+/* Subjects grid */
+.subjects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.subject-card{background:var(--card);border-radius:var(--radius);padding:28px 22px;text-align:center;box-shadow:var(--shadow-sm);cursor:pointer;border:1px solid var(--border);transition:all var(--transition);position:relative;overflow:hidden}
+.subject-card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--primary),var(--primary-2));opacity:0;transition:opacity var(--transition);z-index:0}
+.subject-card>*{position:relative;z-index:1;transition:color var(--transition)}
+.subject-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.subject-card:hover::before{opacity:1}
+.subject-card:hover .subject-name,.subject-card:hover .subject-count,.subject-card:hover .subject-category{color:#fff}
+.subject-card:hover .subject-icon{transform:scale(1.15) rotate(-5deg)}
+.subject-icon{font-size:2.8rem;margin-bottom:12px;display:block;transition:transform var(--transition)}
+.subject-category{font-size:.72rem;color:var(--accent);font-weight:800;margin-bottom:6px;letter-spacing:.5px}
+.subject-name{font-size:1.15rem;font-weight:900;margin-bottom:8px;color:var(--text)}
+.subject-count{font-size:.82rem;color:var(--text-soft);font-weight:700}
+
+/* File cards */
+.files-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.file-card{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);border:1px solid var(--border);transition:all var(--transition);display:flex;flex-direction:column;gap:12px}
+.file-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.file-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.file-title{font-size:1.02rem;font-weight:800;color:var(--text);flex:1;line-height:1.4}
+.file-type{font-size:.7rem;font-weight:800;padding:5px 11px;border-radius:50px;background:var(--primary-soft);color:var(--primary);white-space:nowrap}
+.file-type[data-type="ملخص"]{background:#e6f4ee;color:#0b6e4f}
+.file-type[data-type="مذكرة"]{background:#fef3c7;color:#b45309}
+.file-type[data-type="مراجعة"]{background:#dbeafe;color:#1d4ed8}
+.file-type[data-type="كتاب"]{background:#f3e8ff;color:#7e22ce}
+.file-type[data-type="امتحان"]{background:#fee2e2;color:#b91c1c}
+[data-theme="dark"] .file-type[data-type="ملخص"]{background:#123a2e;color:#2dd4a0}
+[data-theme="dark"] .file-type[data-type="مذكرة"]{background:#2b2515;color:#e3c05a}
+[data-theme="dark"] .file-type[data-type="مراجعة"]{background:#1e293b;color:#60a5fa}
+[data-theme="dark"] .file-type[data-type="كتاب"]{background:#3b0764;color:#c084fc}
+[data-theme="dark"] .file-type[data-type="امتحان"]{background:#4c0519;color:#f87171}
+.file-desc{font-size:.87rem;color:var(--text-soft);flex:1;line-height:1.6}
+.file-meta{font-size:.78rem;color:var(--text-soft);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600}
+.file-actions{display:flex;gap:10px;margin-top:6px}
+.btn{flex:1;padding:11px 14px;border-radius:11px;font-weight:800;font-size:.85rem;text-align:center;transition:all var(--transition);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-view{background:var(--primary-soft);color:var(--primary)}
+.btn-view:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+.btn-download{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(11,110,79,.3)}
+.btn-download:hover{background:var(--primary-2);transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,110,79,.4)}
+
+/* Subject page */
+.subject-page{padding:40px 0 70px;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.back-btn{background:var(--card);color:var(--primary);padding:11px 20px;border-radius:50px;font-weight:800;font-size:.9rem;box-shadow:var(--shadow-sm);margin-bottom:24px;border:1px solid var(--border);transition:all var(--transition);display:inline-flex;align-items:center;gap:8px}
+.back-btn:hover{transform:translateX(-5px);box-shadow:var(--shadow)}
+.subject-header{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-radius:var(--radius);padding:36px 28px;margin-bottom:28px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.subject-header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.15) 1px,transparent 1px);background-size:24px 24px;opacity:.6}
+.subject-header>*{position:relative;z-index:1}
+.subject-header .subject-icon{font-size:3rem}
+.subject-header h2{font-size:1.8rem;font-weight:900;margin:6px 0}
+.subject-header p{opacity:.95;font-size:.95rem}
+.subject-filters{display:flex;gap:12px;margin-bottom:26px;flex-wrap:wrap}
+.subject-filters input,.subject-filters select{padding:13px 18px;border-radius:12px;border:2px solid var(--border);background:var(--card);color:var(--text);font-family:inherit;font-size:.92rem;font-weight:600;flex:1;min-width:200px;direction:rtl;transition:border-color var(--transition)}
+.subject-filters input:focus,.subject-filters select:focus{outline:none;border-color:var(--primary)}
+
+/* Empty state */
+.empty-state{text-align:center;padding:60px 20px;color:var(--text-soft);grid-column:1/-1;background:var(--card);border-radius:var(--radius);border:2px dashed var(--border)}
+.empty-state .emoji{font-size:3.5rem;display:block;margin-bottom:14px}
+.empty-state h3{font-size:1.1rem;font-weight:800;color:var(--text);margin-bottom:6px}
+.empty-state p{font-size:.9rem}
+
+/* WhatsApp */
+.whatsapp-section{padding:70px 0;background:linear-gradient(135deg,#25d366 0%,#128c7e 100%);color:#fff;position:relative;overflow:hidden}
+.whatsapp-section::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.1) 2px,transparent 2px);background-size:30px 30px}
+.whatsapp-card{text-align:center;max-width:660px;margin:0 auto;position:relative;z-index:1}
+.whatsapp-icon{font-size:3.5rem;margin-bottom:14px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.whatsapp-card h2{font-size:clamp(1.4rem,3.5vw,2rem);font-weight:900;margin-bottom:14px}
+.whatsapp-card p{font-size:1rem;opacity:.95;margin-bottom:28px;line-height:1.9}
+.btn-whatsapp{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#128c7e;padding:16px 36px;border-radius:60px;font-weight:900;font-size:1.05rem;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:all var(--transition)}
+.btn-whatsapp:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+
+/* Footer */
+.footer{background:var(--bg-alt);border-top:1px solid var(--border);padding:36px 0;text-align:center}
+.footer-inner{display:flex;flex-direction:column;gap:10px;align-items:center}
+.footer-brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--primary);font-size:1.05rem}
+.footer-message{font-size:.88rem;color:var(--text-soft);max-width:500px}
+.footer-credit{font-size:.88rem;color:var(--text-soft)}
+.footer-credit strong{color:var(--primary);font-weight:900}
+
+/* Loading */
+.loading{text-align:center;padding:60px 20px;color:var(--text-soft);grid-column:1/-1}
+.spinner{width:48px;height:48px;border:4px solid var(--border);border-top-color:var(--primary);border-radius:50%;margin:0 auto 16px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Responsive */
+@media(max-width:768px){
+  .nav{order:3;width:100%;justify-content:center;padding-top:8px}
+  .hero{padding:50px 0 35px}
+  .section{padding:50px 0}
+  .subjects-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+  .files-grid{grid-template-columns:1fr}
+  .file-actions{flex-direction:column}
+}
+@media(max-width:420px){
+  .logo-text h1{font-size:1rem}
+  .logo-badge{width:40px;height:40px;font-size:1.3rem}
+  .stat-number{font-size:1.8rem}
+  .subject-icon{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo">
+      <div class="logo-badge">📚</div>
+      <div class="logo-text">
+        <h1>تلخيصات أولى بكالوريا أزهر</h1>
+        <p>مكتبتك التعليمية المنظمة</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#home">الرئيسية</a>
+      <a href="#subjects">المواد</a>
+      <a href="#latest">أحدث الملفات</a>
+      <a href="#whatsapp">واتساب</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع">
+      <span class="icon-sun">☀️</span>
+      <span class="icon-moon">🌙</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <h2>مرحبًا بطلاب <span>الأزهر الشريف</span> 👋</h2>
+    <p class="hero-subtitle">
+      هنا تجد جميع الملخصات والمذكرات والمراجعات لمرحلة أولى بكالوريا أزهر،
+      منظمة حسب المواد وجاهزة للعرض والتحميل المباشر.
+    </p>
+    <div class="hero-search">
+      <input type="text" id="globalSearch" placeholder="ابحث عن ملف أو مادة..." />
+      <span class="search-icon">🔍</span>
+    </div>
+    <div class="stats">
+      <div class="stat-card">
+        <span class="stat-icon">📚</span>
+        <span class="stat-number" id="statSubjects">0</span>
+        <span class="stat-label">مادة دراسية</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">📄</span>
+        <span class="stat-number" id="statFiles">0</span>
+        <span class="stat-label">ملف متاح</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🗂️</span>
+        <span class="stat-number" id="statTypes">0</span>
+        <span class="stat-label">نوع ملف</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="subjects">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">المواد الدراسية</h2>
+      <p class="section-subtitle">اختر المادة لتصفح ملفاتها</p>
+    </div>
+    <div class="subjects-grid" id="subjectsGrid">
+      <div class="loading"><div class="spinner"></div><p>جاري تحميل البيانات...</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="latest">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">أحدث الملفات المضافة</h2>
+    </div>
+    <div class="files-grid" id="latestFiles"></div>
+  </div>
+</section>
+
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">الملفات الأكثر أهمية</h2>
+    </div>
+    <div class="files-grid" id="featuredFiles"></div>
+  </div>
+</section>
+
+<section class="whatsapp-section" id="whatsapp">
+  <div class="container">
+    <div class="whatsapp-card">
+      <div class="whatsapp-icon">💬</div>
+      <h2>انضم إلى مجتمعنا على واتساب!</h2>
+      <p>
+        انضم إلينا لتصلك أحدث الملفات والمراجعات والمذكرات التعليمية،
+        وكن دائمًا على اطلاع بكل جديد في المكتبة التعليمية الأزهرية.
+      </p>
+      <a href="https://chat.whatsapp.com/JB7HnAWoAuQ3dY3FX5DIPH"
+         target="_blank" rel="noopener" class="btn-whatsapp">
+        💬 انضم إلى مجموعة واتساب
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="subject-page" id="subjectPage" hidden>
+  <div class="container">
+    <button class="back-btn" id="backBtn">→ رجوع إلى المواد</button>
+    <div class="subject-header" id="subjectHeader"></div>
+    <div class="subject-filters">
+      <input type="text" id="subjectSearch" placeholder="ابحث داخل ملفات المادة..." />
+      <select id="typeFilter"><option value="">كل الأنواع</option></select>
+    </div>
+    <div class="files-grid" id="subjectFiles"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="logo-badge" style="width:36px;height:36px;font-size:1.1rem">📚</div>
+      <span>تلخيصات أولى بكالوريا أزهر</span>
+    </div>
+    <p class="footer-message">
+      نسعى لتوفير محتوى تعليمي منظم وميسر لطلاب الأزهر الشريف.
+    </p>
+    <p class="footer-credit">
+      تصميم وبرمجة: <strong>عبدالرحمن عادل المقدم</strong>
+    </p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   المواد الأساسية (ثابتة)
+   ========================================================= */
+const SUBJECTS = [
+  { id:"sarf",    name:"الصرف",            icon:"📘", category:"المواد العربية",  description:"ملخصات ومذكرات في علم الصرف للمرحلة الثانوية الأزهرية." },
+  { id:"nahw",    name:"النحو",            icon:"📗", category:"المواد العربية",  description:"ملخصات ومذكرات في قواعد النحو العربي." },
+  { id:"mutalaa", name:"المطالعة",         icon:"📖", category:"المواد العربية",  description:"ملخصات ونصوص المطالعة للمرحلة الثانوية." },
+  { id:"nusus",   name:"النصوص",           icon:"📜", category:"المواد العربية",  description:"شروح وتحليلات النصوص الأدبية." },
+  { id:"insha",   name:"الإنشاء",          icon:"✍️", category:"المواد العربية",  description:"مذكرات وملخصات في فن الإنشاء والتعبير." },
+  { id:"adab",    name:"الأدب",            icon:"📚", category:"المواد العربية",  description:"ملخصات تاريخ الأدب العربي ونصوصه." },
+  { id:"fiqh",    name:"الفقه",            icon:"🕌", category:"المواد الشرعية",  description:"ملخصات ومذكرات في الفقه الإسلامي." },
+  { id:"tafsir",  name:"التفسير",          icon:"🕋", category:"المواد الشرعية",  description:"ملخصات وتفسيرات القرآن الكريم." },
+  { id:"hadith",  name:"الحديث",           icon:"📜", category:"المواد الشرعية",  description:"شروح وملخصات الأحاديث النبوية." },
+  { id:"tawhid",  name:"التوحيد",          icon:"☪️", category:"المواد الشرعية",  description:"ملخصات في العقيدة والتوحيد." },
+  { id:"falsafa", name:"الفلسفة والمنطق",  icon:"🧠", category:"المواد الأخرى",   description:"ملخصات ومذكرات في الفلسفة والمنطق." },
+  { id:"mantiq",  name:"المنطق القديم",    icon:"🔍", category:"المواد الأخرى",   description:"ملخصات في علم المنطق القديم." },
+  { id:"ulum",    name:"العلوم المتكاملة", icon:"🔬", category:"المواد الأخرى",   description:"ملخصات ومذكرات في العلوم المتكاملة." },
+  { id:"tarikh",  name:"التاريخ",          icon:"🏛️", category:"المواد الأخرى",   description:"ملخصات ومذكرات في التاريخ الإسلامي والحديث." }
+];
+
+const FILE_TYPES = ["ملخص","مذكرة","مراجعة","كتاب","امتحان"];
+
+/* =========================================================
+   ⚠️ غيّر هذا الرابط حسب مسار موقعك على GitHub Pages
+   مثال: "https://username.github.io/azhar-library/"
+   ========================================================= */
+const BASE_URL = "./";  // نسبي: يشتغل من أي مكان
+const FILES_JSON = "files.json";
+
+/* =========================================================
+   تحميل الملفات من files.json
+   ========================================================= */
+let allFiles = [];
+
+async function loadFilesFromJSON(){
+  try {
+    const res = await fetch(FILES_JSON + "?t=" + Date.now()); // منع الكاش
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    allFiles = (data.files || []).map(f => ({
+      ...f,
+      url: BASE_URL + f.file
+    }));
+  } catch (err){
+    console.error("فشل تحميل files.json:", err);
+    allFiles = [];
+    showError("⚠️ لم يتم العثور على ملف files.json — تأكد من رفعه بجانب index.html");
+  }
+}
+
+function getFilesBySubject(subjectId){
+  return allFiles.filter(f => f.subjectId === subjectId);
+}
+
+/* =========================================================
+   DOM
+   ========================================================= */
+const subjectsGrid = document.getElementById("subjectsGrid");
+const latestFilesEl = document.getElementById("latestFiles");
+const featuredFilesEl = document.getElementById("featuredFiles");
+const subjectPage = document.getElementById("subjectPage");
+const subjectHeader = document.getElementById("subjectHeader");
+const subjectFilesEl = document.getElementById("subjectFiles");
+const backBtn = document.getElementById("backBtn");
+const globalSearch = document.getElementById("globalSearch");
+const subjectSearch = document.getElementById("subjectSearch");
+const typeFilter = document.getElementById("typeFilter");
+const themeToggle = document.getElementById("themeToggle");
+
+let currentSubjectId = null;
+
+/* ============ Theme ============ */
+(function initTheme(){
+  const saved = localStorage.getItem("azhar-theme");
+  if (saved === "dark") document.documentElement.setAttribute("data-theme","dark");
+})();
+
+themeToggle.addEventListener("click", () => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (isDark){
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem("azhar-theme","light");
+  } else {
+    document.documentElement.setAttribute("data-theme","dark");
+    localStorage.setItem("azhar-theme","dark");
+  }
+});
+
+/* ============ Helpers ============ */
+function escapeHtml(str){
+  if (!str) return "";
+  return str.replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function showError(msg){
+  subjectsGrid.innerHTML = `
+    <div class="empty-state">
+      <span class="emoji">⚠️</span>
+      <h3>خطأ في التحميل</h3>
+      <p>${msg}</p>
+    </div>`;
+}
+
+/* ============ Stats ============ */
+function updateStats(){
+  document.getElementById("statSubjects").textContent = SUBJECTS.length;
+  document.getElementById("statFiles").textContent = allFiles.length;
+  document.getElementById("statTypes").textContent = FILE_TYPES.length;
+}
+
+/* ============ Subjects ============ */
+function renderSubjects(filterTerm=""){
+  subjectsGrid.innerHTML = "";
+  const term = filterTerm.trim().toLowerCase();
+
+  const matched = SUBJECTS.filter(s => {
+    if (!term) return true;
+    if (s.name.toLowerCase().includes(term)) return true;
+    return allFiles.some(f => f.subjectId === s.id && f.title.toLowerCase().includes(term));
+  });
+
+  if (matched.length === 0){
+    subjectsGrid.innerHTML = `
+      <div class="empty-state">
+        <span class="emoji">🔍</span>
+        <h3>لا توجد نتائج</h3>
+        <p>لم نجد مواد أو ملفات مطابقة لبحثك.</p>
+      </div>`;
+    return;
+  }
+
+  matched.forEach(subject => {
+    const count = allFiles.filter(f => f.subjectId === subject.id).length;
+    const card = document.createElement("div");
+    card.className = "subject-card";
+    card.innerHTML = `
+      <span class="subject-icon">${subject.icon}</span>
+      <div class="subject-category">${subject.category}</div>
+      <h3 class="subject-name">${subject.name}</h3>
+      <p class="subject-count">${count} ملف</p>
+    `;
+    card.addEventListener("click", () => openSubject(subject.id));
+    subjectsGrid.appendChild(card);
+  });
+}
+
+/* ============ File card ============ */
+function createFileCard(file, subjectName){
+  const card = document.createElement("div");
+  card.className = "file-card";
+  card.innerHTML = `
+    <div class="file-top">
+      <h3 class="file-title">${escapeHtml(file.title)}</h3>
+      <span class="file-type" data-type="${file.type}">${file.type}</span>
+    </div>
+    ${file.description ? `<p class="file-desc">${escapeHtml(file.description)}</p>` : ""}
+    <div class="file-meta">
+      <span>📚 ${subjectName}</span>
+      <span>📅 ${file.date || ""}</span>
+    </div>
+    <div class="file-actions">
+      <a class="btn btn-view" href="${file.url}" target="_blank" rel="noopener">👁️ عرض</a>
+      <a class="btn btn-download" href="${file.url}" download>⬇️ تحميل</a>
+    </div>
+  `;
+  return card;
+}
+
+/* ============ Latest ============ */
+function renderLatestFiles(){
+  latestFilesEl.innerHTML = "";
+  const sorted = [...allFiles].sort((a,b) => (b.date||"").localeCompare(a.date||"")).slice(0,6);
+  if (sorted.length === 0){
+    latestFilesEl.innerHTML = `
+      <div class="empty-state">
+        <span class="emoji">📭</span>
+        <h3>لا توجد ملفات بعد</h3>
+        <p>أضف ملفاتك في files.json.</p>
+      </div>`;
+    return;
+  }
+  sorted.forEach(f => {
+    const subj = SUBJECTS.find(s => s.id === f.subjectId);
+    if (subj) latestFilesEl.appendChild(createFileCard(f, subj.name));
+  });
+}
+
+/* ============ Featured ============ */
+function renderFeaturedFiles(){
+  featuredFilesEl.innerHTML = "";
+  const feat = allFiles.filter(f => f.featured);
+  if (feat.length === 0){
+    featuredFilesEl.innerHTML = `
+      <div class="empty-state">
+        <span class="emoji">⭐</span>
+        <h3>لا توجد ملفات مميزة</h3>
+        <p>فعّل featured: true في files.json.</p>
+      </div>`;
+    return;
+  }
+  feat.forEach(f => {
+    const subj = SUBJECTS.find(s => s.id === f.subjectId);
+    if (subj) featuredFilesEl.appendChild(createFileCard(f, subj.name));
+  });
+}
+
+/* ============ Open subject ============ */
+function openSubject(subjectId){
+  const subject = SUBJECTS.find(s => s.id === subjectId);
+  if (!subject) return;
+  currentSubjectId = subjectId;
+
+  document.querySelector(".hero").style.display = "none";
+  document.getElementById("subjects").style.display = "none";
+  document.getElementById("latest").style.display = "none";
+  document.getElementById("featured").style.display = "none";
+  document.getElementById("whatsapp").style.display = "none";
+
+  subjectPage.hidden = false;
+  subjectHeader.innerHTML = `
+    <span class="subject-icon">${subject.icon}</span>
+    <h2>${subject.name}</h2>
+    <p>${subject.description}</p>
+  `;
+  subjectSearch.value = "";
+  typeFilter.value = "";
+  populateTypeFilter(subjectId);
+  renderSubjectFiles(subjectId);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function populateTypeFilter(subjectId){
+  const files = getFilesBySubject(subjectId);
+  const types = [...new Set(files.map(f => f.type).filter(Boolean))];
+  typeFilter.innerHTML = `<option value="">كل الأنواع</option>`;
+  types.forEach(t => {
+    const opt = document.createElement("option");
+    opt.value = t; opt.textContent = t;
+    typeFilter.appendChild(opt);
+  });
+}
+
+function renderSubjectFiles(subjectId){
+  subjectFilesEl.innerHTML = "";
+  const subject = SUBJECTS.find(s => s.id === subjectId);
+  const term = subjectSearch.value.trim().toLowerCase();
+  const selType = typeFilter.value;
+
+  let files = getFilesBySubject(subjectId);
+  files = files.filter(f => {
+    const ms = !term || f.title.toLowerCase().includes(term) ||
+      (f.description||"").toLowerCase().includes(term);
+    const mt = !selType || f.type === selType;
+    return ms && mt;
+  });
+
+  if (files.length === 0){
+    subjectFilesEl.innerHTML = `
+      <div class="empty-state">
+        <span class="emoji">📂</span>
+        <h3>لا توجد ملفات</h3>
+        <p>${term||selType ? "لا توجد ملفات مطابقة." : "لم تتم إضافة ملفات لهذه المادة بعد."}</p>
+      </div>`;
+    return;
+  }
+  files.forEach(f => subjectFilesEl.appendChild(createFileCard(f, subject.name)));
+}
+
+/* ============ Back ============ */
+backBtn.addEventListener("click", () => {
+  subjectPage.hidden = true;
+  document.querySelector(".hero").style.display = "";
+  document.getElementById("subjects").style.display = "";
+  document.getElementById("latest").style.display = "";
+  document.getElementById("featured").style.display = "";
+  document.getElementById("whatsapp").style.display = "";
+  currentSubjectId = null;
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* ============ Search ============ */
+subjectSearch.addEventListener("input", () => {
+  if (currentSubjectId) renderSubjectFiles(currentSubjectId);
+});
+typeFilter.addEventListener("change", () => {
+  if (currentSubjectId) renderSubjectFiles(currentSubjectId);
+});
+globalSearch.addEventListener("input", () => renderSubjects(globalSearch.value));
+
+/* ============ Render All ============ */
+function renderAll(){
+  updateStats();
+  renderSubjects(globalSearch.value);
+  renderLatestFiles();
+  renderFeaturedFiles();
+}
+
+/* ============ Init ============ */
+async function init(){
+  await loadFilesFromJSON();
+  renderAll();
+}
+init();
+</script>
+</body>
+</html>
