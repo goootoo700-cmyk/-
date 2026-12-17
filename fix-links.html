@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>إصلاح روابط Drive</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&display=swap" rel="stylesheet">
+<style>
+body{font-family:Cairo;background:#f4f7fb;padding:30px;max-width:900px;margin:0 auto}
+h1{color:#0b6e4f}
+textarea{width:100%;min-height:250px;padding:14px;border-radius:12px;border:2px solid #e2e8f0;font-family:monospace;font-size:12px;direction:ltr}
+button{background:#0b6e4f;color:#fff;padding:12px 24px;border-radius:10px;font-weight:800;border:none;cursor:pointer;margin:10px 6px 10px 0;font-family:Cairo}
+pre{background:#0f1e2e;color:#2dd4a0;padding:16px;border-radius:12px;overflow:auto;max-height:400px;font-size:12px;direction:ltr}
+</style>
+</head>
+<body>
+
+<h1>🔧 إصلاح روابط Google Drive</h1>
+<p>الصق محتوى files.json هنا → اضغط الزر → انسخ الناتج</p>
+
+<textarea id="input" placeholder='{"files":[...]}'></textarea>
+<button onclick="fix()">🔧 إصلاح الروابط</button>
+<button onclick="copy()">📋 نسخ الناتج</button>
+<pre id="output"></pre>
+
+<script>
+function fix(){
+  try {
+    const data = JSON.parse(document.getElementById("input").value);
+    data.files.forEach(f => {
+      // استخرج الـ ID
+      let id = null;
+      const patterns = [
+        /\/file\/d\/([a-zA-Z0-9_-]+)/,
+        /[?&]id=([a-zA-Z0-9_-]+)/,
+        /\/d\/([a-zA-Z0-9_-]+)/
+      ];
+      for (const p of patterns){
+        const m = f.file.match(p);
+        if (m){ id = m[1]; break; }
+      }
+      if (id){
+        f.file = "https://drive.google.com/file/d/" + id + "/preview";
+      }
+    });
+    document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+    alert("✅ تم إصلاح " + data.files.length + " رابط");
+  } catch(e){
+    alert("❌ خطأ في JSON: " + e.message);
+  }
+}
+
+function copy(){
+  const out = document.getElementById("output").textContent;
+  if (!out){ alert("اضغط إصلاح أولاً"); return; }
+  navigator.clipboard.writeText(out).then(()=> alert("✅ تم النسخ"));
+}
+</script>
+</body>
+</html>
